@@ -1,0 +1,19 @@
+{
+  "scenario": "A1",
+  "version": 1,
+  "seed": 303,
+  "checksum": "5a7c0d8f818a1a5a0158ca570efb6e0a2a9e4c0ac5e34896f25d7642c8a3a06d",
+  "symptom": "Monthly active membership count differs from stakeholder expectations.",
+  "requirements": [
+    "Return each active membership id once on day 100. Start is inclusive. NULL end is open. Row order is irrelevant.",
+    "The baseline is an implementation, not evidence of policy."
+  ],
+  "unknowns": [
+    "Whether membership ending on day 100 is active on that day."
+  ],
+  "allowed": [
+    "rewrite_query"
+  ],
+  "performance": "No additional full scans of memberships.",
+  "baseline": "SELECT id FROM memberships WHERE starts_day <= 100 AND (ends_day IS NULL OR ends_day >= 100)"
+}

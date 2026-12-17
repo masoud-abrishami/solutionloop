@@ -1,0 +1,7 @@
+*.py text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+*.md text eol=lf
+requirements.txt -text
+.gitignore -text
+.gitattributes text eol=lf

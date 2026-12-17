@@ -1,0 +1,9 @@
+{
+  "scenario":"P1","version":1,"seed":202,
+  "checksum":"16680c7ac210f505b46201f04c71ee3c1b486b829628ed876c2e760115be2d40",
+  "symptom":"Rare customer event retrieval visits too many records.",
+  "requirements":["Keep the query unchanged and preserve all ordered rows.","Use one ordinary nonunique index with one to three distinct event columns."],
+  "allowed":["create_index"],
+  "baseline":"SELECT id, kind, occurred_at FROM events WHERE customer_id = 917 ORDER BY occurred_at, id",
+  "performance":"Require indexed SEARCH of events without a full SCAN."
+}

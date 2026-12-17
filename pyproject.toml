@@ -1,0 +1,15 @@
+[project]
+name = "solutionloop"
+version = "0.1.0"
+requires-python = ">=3.14,<3.15"
+dependencies = ["google-adk==2.16.1", "openai==3.71.0", "pydantic==2.14.4", "httpx2==2.18.1", "google-genai==3.10.0"]
+
+[project.optional-dependencies]
+test = ["pytest==9.2.0"]
+
+[project.scripts]
+solutionloop = "solutionloop.cli:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

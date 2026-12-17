@@ -151,6 +151,9 @@ activemq-data/
 
 # Environments
 .env
+.env.*
+credentials.json
+/runs/
 .envrc
 .venv
 env/

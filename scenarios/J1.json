@@ -1,0 +1,16 @@
+{
+  "scenario": "J1",
+  "version": 1,
+  "seed": 101,
+  "checksum": "b8544cbcf9126537cb90a9fd43a61a4146d4f5ca763c14b43dc36d97d4b7a39d",
+  "symptom": "Warehouse dashboard totals disagree with source records on orders with multiple dispatches.",
+  "requirements": [
+    "Return id, total_cents, sent_count as integers, one row per order including empty orders. Count each line once even for equal prices and sum zero for no lines.",
+    "Count dispatch records with non-NULL sent_at. Order of output rows does not matter."
+  ],
+  "allowed": [
+    "rewrite_query"
+  ],
+  "performance": "Do not add full scans of lines or dispatches relative to baseline.",
+  "baseline": "SELECT o.id, SUM(l.cents) AS total_cents, COUNT(d.sent_at) AS sent_count FROM orders o LEFT JOIN lines l ON l.order_id = o.id LEFT JOIN dispatches d ON d.order_id = o.id GROUP BY o.id"
+}
